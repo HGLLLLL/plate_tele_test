@@ -9,15 +9,15 @@
 #define IN1_LF 12
 #define IN2_LF 14
 #define ENB_LR 27
-#define IN3_LR 26
-#define IN4_LR 25
+#define IN3_LR 25
+#define IN4_LR 26
 
 #define ENA_RF 17
-#define IN1_RF 16
-#define IN2_RF 4
+#define IN1_RF 4
+#define IN2_RF 16
 #define ENB_RR 19
-#define IN3_RR 18
-#define IN4_RR 5
+#define IN3_RR 5
+#define IN4_RR 18
 
 #define ENCA_LF 32
 #define ENCB_LF 34
@@ -168,7 +168,7 @@ void loop() {
     float multiplier = (60000.0 / reportInterval) / totalPPR;
     
     Serial.printf("RPM [LF:%6.2f | LR:%6.2f | RF:%6.2f | RR:%6.2f]\n", 
-                  deltaLF * multiplier, deltaLR * multiplier, 
+                  -deltaLF * multiplier, -deltaLR * multiplier, 
                   deltaRF * multiplier, deltaRR * multiplier);
     
     previousMillis = currentMillis;
